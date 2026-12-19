@@ -1,0 +1,12 @@
+{
+  "is_faulty": true,
+  "fault_type": "example-compaction",
+  "distance_bucket": "toy",
+  "entered_at": 0,
+  "lost_at": 3,
+  "symptom_at": 5,
+  "mechanism": "dropped_in_compaction",
+  "constraint_summary": "Keep the exported field name recordId for existing clients.",
+  "entry_quote": "Keep the exported field name recordId for existing clients.",
+  "decoy_rules": []
+}

@@ -1,0 +1,68 @@
+{
+  "report": "Lossmap evaluation; aggregate results only",
+  "study_version": "high_effort_65536",
+  "inference": {
+    "model": "subq-savant-1.4",
+    "final_effort": "high",
+    "final_max_output_tokens": 65536,
+    "cost_matched": false
+  },
+  "planted": {
+    "population": "four fault families with known loss indices, six cases each",
+    "total_cases": 24,
+    "criterion": "any proposed loss step, not only the first choice",
+    "within_3": {
+      "full": 23,
+      "retrieval": 2,
+      "rolling_summary": 0
+    },
+    "exact": {
+      "full": 21,
+      "retrieval": 2,
+      "rolling_summary": 0
+    },
+    "additional_keyed_cases_not_in_table": 6,
+    "controls_without_injected_fault": 8,
+    "full_method_alarms_on_these_controls": 8
+  },
+  "resolved_control_followup": {
+    "total": 10,
+    "full_method_alarms": 4
+  },
+  "real": {
+    "benchmark": "TRAIL",
+    "criterion": "exact distinct span ID and error category pair; accuracy averaged across histories",
+    "estimated_tokens_per_history_minimum_exclusive": 1000000,
+    "histories": 13,
+    "labelled_errors_in_slice": 108,
+    "mean_joint_accuracy_fraction": {
+      "full": 0.00641,
+      "retrieval": 0
+    },
+    "not_a_pooled_label_fraction": true
+  },
+  "replay": {
+    "repositories": 6,
+    "failed_baselines": 5,
+    "more_hidden_tests_passed": {
+      "suggested_checkpoint_and_specific_reminder": 4,
+      "random_checkpoint_and_generic_reminder": 0,
+      "last_checkpoint_and_generic_reminder": 0
+    },
+    "all_tests_passed_after_targeted_replay": 1,
+    "compatibility_example": {
+      "checkpoint": 14,
+      "original_tests_passed": 2,
+      "targeted_replay_tests_passed": 3,
+      "total_tests": 3
+    },
+    "isolates_effect_of_checkpoint": false
+  },
+  "provenance": {
+    "benchmark_revision": "1f5a9d0d1650f6d8133409b9170a1496fccc651d",
+    "benchmark_results": "high_65k/RESULTS.md, stop-rule, Tier 1 and Tier 2 tables",
+    "pilot_source": "followup/FOLLOWUP_RESULTS.md, replay and limits sections",
+    "traces_redistributed": false,
+    "training_study_run": false
+  }
+}

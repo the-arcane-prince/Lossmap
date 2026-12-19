@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lossmap"
+version = "0.1.0"
+description = "Locate candidate information loss in long agent histories with SubQ Savant."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+lossmap = "lossmap.cli:main"
+
+[tool.setuptools]
+packages = ["lossmap"]

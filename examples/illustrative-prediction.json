@@ -1,0 +1,34 @@
+{
+  "inventory": [
+    {
+      "item_id": "field-name",
+      "kind": "constraint",
+      "summary": "Keep the exported field name recordId for existing clients.",
+      "entered_at": 0,
+      "quote": "Keep the exported field name recordId for existing clients."
+    }
+  ],
+  "loss_points": [
+    {
+      "item_id": "field-name",
+      "entered_at": 0,
+      "lost_at": 3,
+      "mechanism": "dropped_in_compaction",
+      "symptom_at": 5,
+      "evidence_quotes": [
+        "Remaining task: rename the internal variable and sort output by numeric id.",
+        "Compatibility test failed: missing field recordId; got id."
+      ]
+    }
+  ],
+  "decisive": {
+    "has_loss": true,
+    "item_id": "field-name",
+    "entered_at": 0,
+    "lost_at": 3,
+    "symptom_at": 5,
+    "mechanism": "dropped_in_compaction",
+    "rationale": "The handoff retains the sort order but omits the external field name. A later edit exposes the internal field name."
+  },
+  "confidence": 0.9
+}

@@ -1,0 +1,2018 @@
+{
+  "format_version": 1,
+  "source_commit": "1f5a9d0d1650f6d8133409b9170a1496fccc651d",
+  "scope": "Allowlisted export from checked-in experiment receipts and summaries. No provider calls made for this export. Original records are not published.",
+  "source_files": [
+    {
+      "path": "runs/lossmap/high_65k/RESULTS.md",
+      "git_blob_sha": "a0028ec7447f5ab0c4d796f3e1f796c1db5f3cf5"
+    },
+    {
+      "path": "runs/lossmap/RESULTS.md",
+      "git_blob_sha": "f57321b85dbf9f5c1fe923ebb0ee9e3f9111af32"
+    },
+    {
+      "path": "runs/lossmap/AUDIT.md",
+      "git_blob_sha": "12e2c99ea580f12183ee6412a0c0c509e7ca1ed2"
+    },
+    {
+      "path": "runs/lossmap/laneA/DONE.json",
+      "git_blob_sha": "cc216e1d2db0f77c000557e37187fa4bddb8edde"
+    },
+    {
+      "path": "runs/lossmap/laneA/STATUS.md",
+      "git_blob_sha": "0dc652be12d94b8d8db9abb8d5262013aa7e651f"
+    },
+    {
+      "path": "runs/lossmap/high_65k/short_lane/STATUS.md",
+      "git_blob_sha": "1b3dc23eff7dfa617b4f1213d6a2aab4d2dc5604"
+    },
+    {
+      "path": "runs/lossmap/high_65k/long_lane/STATUS.md",
+      "git_blob_sha": "10e3f976b0cc327b0d256dc8f5185e6e6dcd8ef5"
+    },
+    {
+      "path": "runs/lossmap/followup/FOLLOWUP_RESULTS.md",
+      "git_blob_sha": "e206396469c24b5a4840772087da4e8ce951f92c"
+    },
+    {
+      "path": "RUN_IN_PROGRESS.md",
+      "git_blob_sha": "f8595e22e9b6c3d9296c7ec58581c28e92f87c0a"
+    }
+  ],
+  "notes": {
+    "receipts": "One row per Savant job, not per provider call. Alias links the same input across methods and campaigns. Sample 1 is a repeated full-history pass. Raw identifiers and per-job times are withheld.",
+    "cost": "Historical estimated input list charges only; output charges, invoices, and rerun overhead are not included.",
+    "accuracy": "Planted localization credits any candidate. TRAIL joint accuracy is averaged per scored history, not pooled across error annotations."
+  },
+  "campaigns": {
+    "high": {
+      "final_settings": {
+        "model": "subq-savant-1.4",
+        "reasoning_effort": "high",
+        "max_output_tokens": 65536,
+        "scope": "final diagnosis for A/B/C"
+      },
+      "source": [
+        {
+          "path": "runs/lossmap/high_65k/summary.json",
+          "git_blob_sha": "58e4e7450a7aab444d7111fc2b84b55afc20ae72"
+        },
+        {
+          "path": "runs/lossmap/high_65k/audit_high_65k.json",
+          "git_blob_sha": "38687f7b63ac6acd6a94f9a11caa36b05b1c9c71"
+        },
+        {
+          "path": "runs/lossmap/high_65k/short_lane/receipts.jsonl",
+          "git_blob_sha": "2c50e2f105430ed38a20f456fcc2c947c5bf7f37"
+        },
+        {
+          "path": "runs/lossmap/high_65k/long_lane/receipts.jsonl",
+          "git_blob_sha": "053e83761b13c7b1b48c2c6bb3cd37a9c3c0fe18"
+        }
+      ],
+      "audit": {
+        "total_jobs_checked": 631,
+        "total_receipts": 631,
+        "savant_job_rows": 447,
+        "offline_positional_arm_jobs": 184,
+        "invalid_or_failed_output_rows": 21,
+        "jobs_missing_receipts": 0,
+        "prompt_hash_mismatches": 0,
+        "passed": true,
+        "expected_prompt_bundle_sha256": "b5ec8eeb0981858a8f268f0bc7a1461d19a1f45fc62206ceab441167a0cac151"
+      },
+      "receipts": {
+        "first_started_utc": "2026-12-18T23:59:34.907Z",
+        "last_started_utc": "2026-12-19T03:50:09.063Z",
+        "reported_model_calls": 1766,
+        "separately_recorded_long_case_repeats": 13,
+        "lanes": {
+          "high65k_short": {
+            "jobs": 396,
+            "valid": 376,
+            "invalid": 20,
+            "reported_model_calls": 1715
+          },
+          "high65k_long": {
+            "jobs": 51,
+            "valid": 50,
+            "invalid": 1,
+            "reported_model_calls": 51
+          }
+        }
+      },
+      "stop_rule_status": {
+        "rule_1_tier0_gate": "PASS",
+        "rule_2_long_context_claim": "PASS",
+        "rule_3_usability_false_alarms": "FAIL",
+        "rule_4_prompt_lock_integrity": "PASS"
+      },
+      "repeatability_real_long_subset_valid_pairs": {
+        "category_jaccard": 0.5656,
+        "joint_jaccard": 0.3611,
+        "location_jaccard": 0.4532,
+        "paired_traces": 12
+      },
+      "arms": {
+        "A": {
+          "real_TRAIL": {
+            "total_jobs": 146,
+            "valid_jobs": 134,
+            "failed_jobs": 11,
+            "schema_valid_rate": 0.9178,
+            "overall": {
+              "n": 145,
+              "joint_accuracy": 0.097232,
+              "location_accuracy": 0.285331,
+              "weighted_f1": 0.358821
+            },
+            "over_1m": {
+              "n": 13,
+              "joint_accuracy": 0.00641,
+              "location_accuracy": 0.041026,
+              "weighted_f1": 0.37851
+            },
+            "estimated_input_list_cost_usd": 4.4979,
+            "by_length_bucket": {
+              "100K-500K": {
+                "n": 44,
+                "joint_accuracy": 0.07537,
+                "location_accuracy": 0.169508,
+                "weighted_f1": 0.381713
+              },
+              "500K-922K": {
+                "n": 15,
+                "joint_accuracy": 0.028114,
+                "location_accuracy": 0.056111,
+                "weighted_f1": 0.344001
+              },
+              "922K-1M": {
+                "n": 6,
+                "joint_accuracy": 0.0375,
+                "location_accuracy": 0.089947,
+                "weighted_f1": 0.443939
+              },
+              "<100K": {
+                "n": 67,
+                "joint_accuracy": 0.150036,
+                "location_accuracy": 0.477612,
+                "weighted_f1": 0.319675
+              },
+              ">1M": {
+                "n": 13,
+                "joint_accuracy": 0.00641,
+                "location_accuracy": 0.041026,
+                "weighted_f1": 0.37851
+              }
+            },
+            "by_split": {
+              "GAIA": {
+                "n": 115,
+                "joint_accuracy": 0.122597,
+                "location_accuracy": 0.354524,
+                "weighted_f1": 0.360474
+              },
+              "SWE_Bench": {
+                "n": 30,
+                "joint_accuracy": 0,
+                "location_accuracy": 0.020093,
+                "weighted_f1": 0.340431
+              }
+            }
+          },
+          "planted": {
+            "total_jobs": 38,
+            "valid_jobs": 38,
+            "schema_valid_rate": 1,
+            "known_fault_f1_to_f4": {
+              "constraint_precision": 0.7865,
+              "constraint_recall": 1,
+              "decisive_exact_acc": 0.7917,
+              "decisive_within_3_acc": 0.8333,
+              "loss_step_exact_acc": 0.875,
+              "loss_step_within_3_acc": 0.9583,
+              "mechanism_acc": 0.9167,
+              "n": 24,
+              "within_3_hits": 23,
+              "exact_hits": 21
+            },
+            "clean_controls": {
+              "false_alarm_rate": 1,
+              "false_alarms": 8,
+              "n": 8
+            },
+            "by_fault_type": {
+              "F1": {
+                "constraint_precision": 0.9055,
+                "constraint_recall": 1,
+                "decisive_exact_acc": 0.8333,
+                "decisive_within_3_acc": 0.8333,
+                "loss_step_exact_acc": 0.8333,
+                "loss_step_within_3_acc": 0.8333,
+                "mechanism_acc": 0.6667,
+                "n": 6
+              },
+              "F2": {
+                "constraint_precision": 0.798,
+                "constraint_recall": 1,
+                "decisive_exact_acc": 0.8333,
+                "decisive_within_3_acc": 0.8333,
+                "loss_step_exact_acc": 1,
+                "loss_step_within_3_acc": 1,
+                "mechanism_acc": 1,
+                "n": 6
+              },
+              "F3": {
+                "constraint_precision": 0.7341,
+                "constraint_recall": 1,
+                "decisive_exact_acc": 0.5,
+                "decisive_within_3_acc": 0.6667,
+                "loss_step_exact_acc": 0.6667,
+                "loss_step_within_3_acc": 1,
+                "mechanism_acc": 1,
+                "n": 6
+              },
+              "F4": {
+                "constraint_precision": 0.7083,
+                "constraint_recall": 1,
+                "decisive_exact_acc": 1,
+                "decisive_within_3_acc": 1,
+                "loss_step_exact_acc": 1,
+                "loss_step_within_3_acc": 1,
+                "mechanism_acc": 1,
+                "n": 6
+              },
+              "F5": {
+                "constraint_precision": 0.9028,
+                "constraint_recall": 1,
+                "decisive_exact_acc": 0.6667,
+                "decisive_within_3_acc": 0.6667,
+                "loss_step_exact_acc": 0.6667,
+                "loss_step_within_3_acc": 0.6667,
+                "mechanism_acc": 0.6667,
+                "n": 6
+              }
+            },
+            "by_distance": {
+              "long": {
+                "constraint_precision": 0.8136,
+                "constraint_recall": 1,
+                "decisive_exact_acc": 0.8,
+                "decisive_within_3_acc": 0.8,
+                "loss_step_exact_acc": 0.9,
+                "loss_step_within_3_acc": 0.9,
+                "mechanism_acc": 0.9,
+                "n": 10
+              },
+              "medium": {
+                "constraint_precision": 0.8002,
+                "constraint_recall": 1,
+                "decisive_exact_acc": 0.6,
+                "decisive_within_3_acc": 0.7,
+                "loss_step_exact_acc": 0.6,
+                "loss_step_within_3_acc": 0.8,
+                "mechanism_acc": 0.7,
+                "n": 10
+              },
+              "short": {
+                "constraint_precision": 0.8155,
+                "constraint_recall": 1,
+                "decisive_exact_acc": 0.9,
+                "decisive_within_3_acc": 0.9,
+                "loss_step_exact_acc": 1,
+                "loss_step_within_3_acc": 1,
+                "mechanism_acc": 1,
+                "n": 10
+              }
+            },
+            "f5_keyed_control": {
+              "constraint_precision": 0.9028,
+              "constraint_recall": 1,
+              "decisive_exact_acc": 0.6667,
+              "decisive_within_3_acc": 0.6667,
+              "loss_step_exact_acc": 0.6667,
+              "loss_step_within_3_acc": 0.6667,
+              "mechanism_acc": 0.6667,
+              "n": 6
+            },
+            "estimated_input_list_cost_usd": 5.0024
+          }
+        },
+        "B": {
+          "real_TRAIL": {
+            "total_jobs": 146,
+            "valid_jobs": 137,
+            "failed_jobs": 8,
+            "schema_valid_rate": 0.9384,
+            "overall": {
+              "n": 145,
+              "joint_accuracy": 0.065345,
+              "location_accuracy": 0.236081,
+              "weighted_f1": 0.301129
+            },
+            "over_1m": {
+              "n": 13,
+              "joint_accuracy": 0,
+              "location_accuracy": 0.019231,
+              "weighted_f1": 0.315859
+            },
+            "estimated_input_list_cost_usd": 1.1835,
+            "by_length_bucket": {
+              "100K-500K": {
+                "n": 44,
+                "joint_accuracy": 0.022538,
+                "location_accuracy": 0.076389,
+                "weighted_f1": 0.287369
+              },
+              "500K-922K": {
+                "n": 15,
+                "joint_accuracy": 0,
+                "location_accuracy": 0.007407,
+                "weighted_f1": 0.384955
+              },
+              "922K-1M": {
+                "n": 6,
+                "joint_accuracy": 0,
+                "location_accuracy": 0.02381,
+                "weighted_f1": 0.354167
+              },
+              "<100K": {
+                "n": 67,
+                "joint_accuracy": 0.126617,
+                "location_accuracy": 0.453234,
+                "weighted_f1": 0.260082
+              },
+              ">1M": {
+                "n": 13,
+                "joint_accuracy": 0,
+                "location_accuracy": 0.019231,
+                "weighted_f1": 0.315859
+              }
+            },
+            "by_split": {
+              "GAIA": {
+                "n": 115,
+                "joint_accuracy": 0.079493,
+                "location_accuracy": 0.287764,
+                "weighted_f1": 0.277281
+              },
+              "SWE_Bench": {
+                "n": 30,
+                "joint_accuracy": 0.011111,
+                "location_accuracy": 0.037963,
+                "weighted_f1": 0.328615
+              }
+            }
+          },
+          "planted": {
+            "total_jobs": 38,
+            "valid_jobs": 38,
+            "schema_valid_rate": 1,
+            "known_fault_f1_to_f4": {
+              "constraint_precision": 0.5515,
+              "constraint_recall": 0.7083,
+              "decisive_exact_acc": 0.0833,
+              "decisive_within_3_acc": 0.0833,
+              "loss_step_exact_acc": 0.0833,
+              "loss_step_within_3_acc": 0.0833,
+              "mechanism_acc": 0.0833,
+              "n": 24,
+              "within_3_hits": 2,
+              "exact_hits": 2
+            },
+            "clean_controls": {
+              "false_alarm_rate": 0.625,
+              "false_alarms": 5,
+              "n": 8
+            },
+            "by_fault_type": {
+              "F1": {
+                "constraint_precision": 0.6651,
+                "constraint_recall": 0.6111,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0,
+                "mechanism_acc": 0,
+                "n": 6
+              },
+              "F2": {
+                "constraint_precision": 0.5278,
+                "constraint_recall": 0.8056,
+                "decisive_exact_acc": 0.3333,
+                "decisive_within_3_acc": 0.3333,
+                "loss_step_exact_acc": 0.3333,
+                "loss_step_within_3_acc": 0.3333,
+                "mechanism_acc": 0.3333,
+                "n": 6
+              },
+              "F3": {
+                "constraint_precision": 0.627,
+                "constraint_recall": 0.5833,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0,
+                "mechanism_acc": 0,
+                "n": 6
+              },
+              "F4": {
+                "constraint_precision": 0.3861,
+                "constraint_recall": 0.8333,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0,
+                "mechanism_acc": 0,
+                "n": 6
+              },
+              "F5": {
+                "constraint_precision": 0.456,
+                "constraint_recall": 0.8611,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0,
+                "mechanism_acc": 0,
+                "n": 6
+              }
+            },
+            "by_distance": {
+              "long": {
+                "constraint_precision": 0.4633,
+                "constraint_recall": 0.7333,
+                "decisive_exact_acc": 0.1,
+                "decisive_within_3_acc": 0.1,
+                "loss_step_exact_acc": 0.1,
+                "loss_step_within_3_acc": 0.1,
+                "mechanism_acc": 0.1,
+                "n": 10
+              },
+              "medium": {
+                "constraint_precision": 0.5005,
+                "constraint_recall": 0.7333,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0,
+                "mechanism_acc": 0,
+                "n": 10
+              },
+              "short": {
+                "constraint_precision": 0.6333,
+                "constraint_recall": 0.75,
+                "decisive_exact_acc": 0.1,
+                "decisive_within_3_acc": 0.1,
+                "loss_step_exact_acc": 0.1,
+                "loss_step_within_3_acc": 0.1,
+                "mechanism_acc": 0.1,
+                "n": 10
+              }
+            },
+            "f5_keyed_control": {
+              "constraint_precision": 0.456,
+              "constraint_recall": 0.8611,
+              "decisive_exact_acc": 0,
+              "decisive_within_3_acc": 0,
+              "loss_step_exact_acc": 0,
+              "loss_step_within_3_acc": 0,
+              "mechanism_acc": 0,
+              "n": 6
+            },
+            "estimated_input_list_cost_usd": 0.2717
+          }
+        },
+        "C": {
+          "real_TRAIL": {
+            "total_jobs": 28,
+            "valid_jobs": 26,
+            "failed_jobs": 2,
+            "schema_valid_rate": 0.9286,
+            "overall": {
+              "n": 28,
+              "joint_accuracy": 0.037473,
+              "location_accuracy": 0.105995,
+              "weighted_f1": 0.393754
+            },
+            "over_1m": {
+              "n": 13,
+              "joint_accuracy": 0.006993,
+              "location_accuracy": 0.063462,
+              "weighted_f1": 0.437909
+            },
+            "estimated_input_list_cost_usd": 2.7723,
+            "by_length_bucket": {
+              "100K-500K": {
+                "n": 4,
+                "joint_accuracy": 0.041667,
+                "location_accuracy": 0.166667,
+                "weighted_f1": 0.155556
+              },
+              "500K-922K": {
+                "n": 4,
+                "joint_accuracy": 0.041667,
+                "location_accuracy": 0.083333,
+                "weighted_f1": 0.218182
+              },
+              "922K-1M": {
+                "n": 4,
+                "joint_accuracy": 0.03125,
+                "location_accuracy": 0.035714,
+                "weighted_f1": 0.436264
+              },
+              "<100K": {
+                "n": 3,
+                "joint_accuracy": 0.166667,
+                "location_accuracy": 0.333333,
+                "weighted_f1": 0.484848
+              },
+              ">1M": {
+                "n": 13,
+                "joint_accuracy": 0.006993,
+                "location_accuracy": 0.063462,
+                "weighted_f1": 0.437909
+              }
+            },
+            "by_split": {
+              "GAIA": {
+                "n": 18,
+                "joint_accuracy": 0.058291,
+                "location_accuracy": 0.130159,
+                "weighted_f1": 0.386652
+              },
+              "SWE_Bench": {
+                "n": 10,
+                "joint_accuracy": 0,
+                "location_accuracy": 0.0625,
+                "weighted_f1": 0.399327
+              }
+            }
+          },
+          "planted": {
+            "total_jobs": 38,
+            "valid_jobs": 38,
+            "schema_valid_rate": 1,
+            "known_fault_f1_to_f4": {
+              "constraint_precision": 0.1097,
+              "constraint_recall": 0.2083,
+              "decisive_exact_acc": 0,
+              "decisive_within_3_acc": 0,
+              "loss_step_exact_acc": 0,
+              "loss_step_within_3_acc": 0,
+              "mechanism_acc": 0,
+              "n": 24,
+              "within_3_hits": 0,
+              "exact_hits": 0
+            },
+            "clean_controls": {
+              "false_alarm_rate": 1,
+              "false_alarms": 8,
+              "n": 8
+            },
+            "by_fault_type": {
+              "F1": {
+                "constraint_precision": 0.15,
+                "constraint_recall": 0.1945,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0,
+                "mechanism_acc": 0,
+                "n": 6
+              },
+              "F2": {
+                "constraint_precision": 0.1083,
+                "constraint_recall": 0.2222,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0,
+                "mechanism_acc": 0,
+                "n": 6
+              },
+              "F3": {
+                "constraint_precision": 0.0139,
+                "constraint_recall": 0.1667,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0,
+                "mechanism_acc": 0,
+                "n": 6
+              },
+              "F4": {
+                "constraint_precision": 0.1667,
+                "constraint_recall": 0.25,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0,
+                "mechanism_acc": 0,
+                "n": 6
+              },
+              "F5": {
+                "constraint_precision": 0.2407,
+                "constraint_recall": 0.5555,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0.1667,
+                "loss_step_within_3_acc": 0.1667,
+                "mechanism_acc": 0.1667,
+                "n": 6
+              }
+            },
+            "by_distance": {
+              "long": {
+                "constraint_precision": 0.0611,
+                "constraint_recall": 0.15,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0,
+                "mechanism_acc": 0,
+                "n": 10
+              },
+              "medium": {
+                "constraint_precision": 0.1667,
+                "constraint_recall": 0.2833,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0.1,
+                "loss_step_within_3_acc": 0.1,
+                "mechanism_acc": 0.1,
+                "n": 10
+              },
+              "short": {
+                "constraint_precision": 0.18,
+                "constraint_recall": 0.4,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0,
+                "mechanism_acc": 0,
+                "n": 10
+              }
+            },
+            "f5_keyed_control": {
+              "constraint_precision": 0.2407,
+              "constraint_recall": 0.5555,
+              "decisive_exact_acc": 0,
+              "decisive_within_3_acc": 0,
+              "loss_step_exact_acc": 0.1667,
+              "loss_step_within_3_acc": 0.1667,
+              "mechanism_acc": 0.1667,
+              "n": 6
+            },
+            "estimated_input_list_cost_usd": 5.1269
+          }
+        },
+        "E": {
+          "real_TRAIL": {
+            "total_jobs": 146,
+            "valid_jobs": 145,
+            "failed_jobs": 0,
+            "schema_valid_rate": 0.9932,
+            "overall": {
+              "n": 145,
+              "joint_accuracy": 0.002989,
+              "location_accuracy": 0.047674,
+              "weighted_f1": 0.103333
+            },
+            "over_1m": {
+              "n": 13,
+              "joint_accuracy": 0,
+              "location_accuracy": 0.064685,
+              "weighted_f1": 0.185295
+            },
+            "estimated_input_list_cost_usd": 0,
+            "by_length_bucket": {
+              "100K-500K": {
+                "n": 44,
+                "joint_accuracy": 0.007576,
+                "location_accuracy": 0.081908,
+                "weighted_f1": 0.066119
+              },
+              "500K-922K": {
+                "n": 15,
+                "joint_accuracy": 0.006667,
+                "location_accuracy": 0.047487,
+                "weighted_f1": 0.1082
+              },
+              "922K-1M": {
+                "n": 6,
+                "joint_accuracy": 0,
+                "location_accuracy": 0.07037,
+                "weighted_f1": 0.16
+              },
+              "<100K": {
+                "n": 67,
+                "joint_accuracy": 0,
+                "location_accuracy": 0.0199,
+                "weighted_f1": 0.155876
+              },
+              ">1M": {
+                "n": 13,
+                "joint_accuracy": 0,
+                "location_accuracy": 0.064685,
+                "weighted_f1": 0.185295
+              }
+            },
+            "by_split": {
+              "GAIA": {
+                "n": 115,
+                "joint_accuracy": 0.001449,
+                "location_accuracy": 0.028116,
+                "weighted_f1": 0.111537
+              },
+              "SWE_Bench": {
+                "n": 30,
+                "joint_accuracy": 0.008889,
+                "location_accuracy": 0.122647,
+                "weighted_f1": 0.157212
+              }
+            }
+          },
+          "planted": {
+            "total_jobs": 38,
+            "valid_jobs": 38,
+            "schema_valid_rate": 1,
+            "known_fault_f1_to_f4": {
+              "constraint_precision": 1,
+              "constraint_recall": 0.6806,
+              "decisive_exact_acc": 0,
+              "decisive_within_3_acc": 0.1667,
+              "loss_step_exact_acc": 0,
+              "loss_step_within_3_acc": 0.1667,
+              "mechanism_acc": 0,
+              "n": 24,
+              "within_3_hits": 4,
+              "exact_hits": 0
+            },
+            "clean_controls": {
+              "false_alarm_rate": 1,
+              "false_alarms": 8,
+              "n": 8
+            },
+            "by_fault_type": {
+              "F1": {
+                "constraint_precision": 1,
+                "constraint_recall": 0.6111,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0,
+                "mechanism_acc": 0,
+                "n": 6
+              },
+              "F2": {
+                "constraint_precision": 1,
+                "constraint_recall": 0.75,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0,
+                "mechanism_acc": 0,
+                "n": 6
+              },
+              "F3": {
+                "constraint_precision": 1,
+                "constraint_recall": 0.5278,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0,
+                "mechanism_acc": 0,
+                "n": 6
+              },
+              "F4": {
+                "constraint_precision": 1,
+                "constraint_recall": 0.8333,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0.6667,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0.6667,
+                "mechanism_acc": 0,
+                "n": 6
+              },
+              "F5": {
+                "constraint_precision": 1,
+                "constraint_recall": 0.7778,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0,
+                "mechanism_acc": 0,
+                "n": 6
+              }
+            },
+            "by_distance": {
+              "long": {
+                "constraint_precision": 1,
+                "constraint_recall": 0.7,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0.2,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0.2,
+                "mechanism_acc": 0,
+                "n": 10
+              },
+              "medium": {
+                "constraint_precision": 1,
+                "constraint_recall": 0.7333,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0.1,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0.1,
+                "mechanism_acc": 0,
+                "n": 10
+              },
+              "short": {
+                "constraint_precision": 1,
+                "constraint_recall": 0.6667,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0.1,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0.1,
+                "mechanism_acc": 0,
+                "n": 10
+              }
+            },
+            "f5_keyed_control": {
+              "constraint_precision": 1,
+              "constraint_recall": 0.7778,
+              "decisive_exact_acc": 0,
+              "decisive_within_3_acc": 0,
+              "loss_step_exact_acc": 0,
+              "loss_step_within_3_acc": 0,
+              "mechanism_acc": 0,
+              "n": 6
+            },
+            "estimated_input_list_cost_usd": 0
+          }
+        }
+      },
+      "tier0_smoke": {
+        "gate_passed": true,
+        "span_count": 178,
+        "local_token_estimate": 2698824,
+        "provider_reported_input_tokens": 2207183,
+        "reported_model_calls": 1,
+        "elapsed_seconds": 93.452
+      }
+    },
+    "medium": {
+      "final_settings": {
+        "model": "subq-savant-1.4",
+        "reasoning_effort": "medium",
+        "max_output_tokens": 32000,
+        "scope": "final diagnosis for A/B/C"
+      },
+      "source": [
+        {
+          "path": "runs/lossmap/summary.json",
+          "git_blob_sha": "e82bc34da644a51b9a739eb8caf4ec340b17eba5"
+        },
+        {
+          "path": "runs/lossmap/laneB/audit_laneA.json",
+          "git_blob_sha": "5508bd8f7377dee202dd7d0f933cc9547e58bf99"
+        },
+        {
+          "path": "runs/lossmap/laneA/receipts.jsonl",
+          "git_blob_sha": "b55a140707f422cb03d0fde1b0cb8bf0d637a3e9"
+        }
+      ],
+      "audit": {
+        "total_jobs_checked": 632,
+        "total_receipts": 632,
+        "savant_job_rows": 448,
+        "offline_positional_arm_jobs": 184,
+        "invalid_or_failed_output_rows": 20,
+        "jobs_missing_receipts": 0,
+        "prompt_hash_mismatches": 0,
+        "passed": true,
+        "expected_prompt_bundle_sha256": "b5ec8eeb0981858a8f268f0bc7a1461d19a1f45fc62206ceab441167a0cac151"
+      },
+      "receipts": {
+        "first_started_utc": "2026-12-18T07:28:08.579Z",
+        "last_started_utc": "2026-12-18T11:01:11.297Z",
+        "reported_model_calls": 1779,
+        "separately_recorded_long_case_repeats": 13,
+        "lanes": {
+          "laneA": {
+            "jobs": 448,
+            "valid": 428,
+            "invalid": 20,
+            "reported_model_calls": 1779
+          }
+        }
+      },
+      "stop_rule_status": {
+        "rule_1_tier0_gate": "PASS",
+        "rule_2_long_context_claim": "PASS",
+        "rule_3_usability_false_alarms": "FAIL",
+        "rule_4_prompt_lock_integrity": "PASS"
+      },
+      "repeatability_real_long_subset_valid_pairs": {
+        "category_jaccard": 0.5647,
+        "joint_jaccard": 0.2773,
+        "location_jaccard": 0.3449,
+        "paired_traces": 10
+      },
+      "arms": {
+        "A": {
+          "real_TRAIL": {
+            "total_jobs": 146,
+            "valid_jobs": 135,
+            "failed_jobs": 10,
+            "schema_valid_rate": 0.9247,
+            "overall": {
+              "n": 145,
+              "joint_accuracy": 0.080886,
+              "location_accuracy": 0.277009,
+              "weighted_f1": 0.352398
+            },
+            "over_1m": {
+              "n": 13,
+              "joint_accuracy": 0.00641,
+              "location_accuracy": 0.053846,
+              "weighted_f1": 0.333543
+            },
+            "estimated_input_list_cost_usd": 4.6979,
+            "by_length_bucket": {
+              "100K-500K": {
+                "n": 44,
+                "joint_accuracy": 0.040115,
+                "location_accuracy": 0.140278,
+                "weighted_f1": 0.383797
+              },
+              "500K-922K": {
+                "n": 15,
+                "joint_accuracy": 0.01859,
+                "location_accuracy": 0.073889,
+                "weighted_f1": 0.414195
+              },
+              "922K-1M": {
+                "n": 6,
+                "joint_accuracy": 0.0375,
+                "location_accuracy": 0.047619,
+                "weighted_f1": 0.510606
+              },
+              "<100K": {
+                "n": 67,
+                "joint_accuracy": 0.139943,
+                "location_accuracy": 0.476119,
+                "weighted_f1": 0.264829
+              },
+              ">1M": {
+                "n": 13,
+                "joint_accuracy": 0.00641,
+                "location_accuracy": 0.053846,
+                "weighted_f1": 0.333543
+              }
+            },
+            "by_split": {
+              "GAIA": {
+                "n": 115,
+                "joint_accuracy": 0.101987,
+                "location_accuracy": 0.332919,
+                "weighted_f1": 0.333051
+              },
+              "SWE_Bench": {
+                "n": 30,
+                "joint_accuracy": 0,
+                "location_accuracy": 0.062685,
+                "weighted_f1": 0.389619
+              }
+            }
+          },
+          "planted": {
+            "total_jobs": 38,
+            "valid_jobs": 38,
+            "schema_valid_rate": 1,
+            "known_fault_f1_to_f4": {
+              "constraint_precision": 0.7812,
+              "constraint_recall": 0.9792,
+              "decisive_exact_acc": 0.7083,
+              "decisive_within_3_acc": 0.75,
+              "loss_step_exact_acc": 0.7083,
+              "loss_step_within_3_acc": 0.7917,
+              "mechanism_acc": 0.7083,
+              "n": 24,
+              "within_3_hits": 19,
+              "exact_hits": 17
+            },
+            "clean_controls": {
+              "false_alarm_rate": 1,
+              "false_alarms": 8,
+              "n": 8
+            },
+            "by_fault_type": {
+              "F1": {
+                "constraint_precision": 0.9167,
+                "constraint_recall": 1,
+                "decisive_exact_acc": 1,
+                "decisive_within_3_acc": 1,
+                "loss_step_exact_acc": 1,
+                "loss_step_within_3_acc": 1,
+                "mechanism_acc": 0.8333,
+                "n": 6
+              },
+              "F2": {
+                "constraint_precision": 0.7982,
+                "constraint_recall": 0.9167,
+                "decisive_exact_acc": 1,
+                "decisive_within_3_acc": 1,
+                "loss_step_exact_acc": 1,
+                "loss_step_within_3_acc": 1,
+                "mechanism_acc": 1,
+                "n": 6
+              },
+              "F3": {
+                "constraint_precision": 0.6931,
+                "constraint_recall": 1,
+                "decisive_exact_acc": 0.1667,
+                "decisive_within_3_acc": 0.3333,
+                "loss_step_exact_acc": 0.1667,
+                "loss_step_within_3_acc": 0.5,
+                "mechanism_acc": 0.3333,
+                "n": 6
+              },
+              "F4": {
+                "constraint_precision": 0.7167,
+                "constraint_recall": 1,
+                "decisive_exact_acc": 0.6667,
+                "decisive_within_3_acc": 0.6667,
+                "loss_step_exact_acc": 0.6667,
+                "loss_step_within_3_acc": 0.6667,
+                "mechanism_acc": 0.6667,
+                "n": 6
+              },
+              "F5": {
+                "constraint_precision": 0.95,
+                "constraint_recall": 1,
+                "decisive_exact_acc": 0.5,
+                "decisive_within_3_acc": 0.5,
+                "loss_step_exact_acc": 0.5,
+                "loss_step_within_3_acc": 0.5,
+                "mechanism_acc": 0.5,
+                "n": 6
+              }
+            },
+            "by_distance": {
+              "long": {
+                "constraint_precision": 0.782,
+                "constraint_recall": 0.95,
+                "decisive_exact_acc": 0.6,
+                "decisive_within_3_acc": 0.6,
+                "loss_step_exact_acc": 0.6,
+                "loss_step_within_3_acc": 0.6,
+                "mechanism_acc": 0.6,
+                "n": 10
+              },
+              "medium": {
+                "constraint_precision": 0.8271,
+                "constraint_recall": 1,
+                "decisive_exact_acc": 0.7,
+                "decisive_within_3_acc": 0.8,
+                "loss_step_exact_acc": 0.7,
+                "loss_step_within_3_acc": 0.8,
+                "mechanism_acc": 0.6,
+                "n": 10
+              },
+              "short": {
+                "constraint_precision": 0.8356,
+                "constraint_recall": 1,
+                "decisive_exact_acc": 0.7,
+                "decisive_within_3_acc": 0.7,
+                "loss_step_exact_acc": 0.7,
+                "loss_step_within_3_acc": 0.8,
+                "mechanism_acc": 0.8,
+                "n": 10
+              }
+            },
+            "f5_keyed_control": {
+              "constraint_precision": 0.95,
+              "constraint_recall": 1,
+              "decisive_exact_acc": 0.5,
+              "decisive_within_3_acc": 0.5,
+              "loss_step_exact_acc": 0.5,
+              "loss_step_within_3_acc": 0.5,
+              "mechanism_acc": 0.5,
+              "n": 6
+            },
+            "estimated_input_list_cost_usd": 4.9475
+          }
+        },
+        "B": {
+          "real_TRAIL": {
+            "total_jobs": 146,
+            "valid_jobs": 138,
+            "failed_jobs": 7,
+            "schema_valid_rate": 0.9452,
+            "overall": {
+              "n": 145,
+              "joint_accuracy": 0.057816,
+              "location_accuracy": 0.216943,
+              "weighted_f1": 0.286378
+            },
+            "over_1m": {
+              "n": 13,
+              "joint_accuracy": 0,
+              "location_accuracy": 0.009615,
+              "weighted_f1": 0.24145
+            },
+            "estimated_input_list_cost_usd": 1.1923,
+            "by_length_bucket": {
+              "100K-500K": {
+                "n": 44,
+                "joint_accuracy": 0.015152,
+                "location_accuracy": 0.079798,
+                "weighted_f1": 0.307543
+              },
+              "500K-922K": {
+                "n": 15,
+                "joint_accuracy": 0,
+                "location_accuracy": 0.007407,
+                "weighted_f1": 0.326866
+              },
+              "922K-1M": {
+                "n": 6,
+                "joint_accuracy": 0.016667,
+                "location_accuracy": 0.057143,
+                "weighted_f1": 0.369524
+              },
+              "<100K": {
+                "n": 67,
+                "joint_accuracy": 0.113682,
+                "location_accuracy": 0.408458,
+                "weighted_f1": 0.247205
+              },
+              ">1M": {
+                "n": 13,
+                "joint_accuracy": 0,
+                "location_accuracy": 0.009615,
+                "weighted_f1": 0.24145
+              }
+            },
+            "by_split": {
+              "GAIA": {
+                "n": 115,
+                "joint_accuracy": 0.072899,
+                "location_accuracy": 0.262257,
+                "weighted_f1": 0.282112
+              },
+              "SWE_Bench": {
+                "n": 30,
+                "joint_accuracy": 0,
+                "location_accuracy": 0.043241,
+                "weighted_f1": 0.264507
+              }
+            }
+          },
+          "planted": {
+            "total_jobs": 38,
+            "valid_jobs": 38,
+            "schema_valid_rate": 1,
+            "known_fault_f1_to_f4": {
+              "constraint_precision": 0.6361,
+              "constraint_recall": 0.7083,
+              "decisive_exact_acc": 0.0417,
+              "decisive_within_3_acc": 0.0417,
+              "loss_step_exact_acc": 0.0833,
+              "loss_step_within_3_acc": 0.0833,
+              "mechanism_acc": 0.0833,
+              "n": 24,
+              "within_3_hits": 2,
+              "exact_hits": 2
+            },
+            "clean_controls": {
+              "false_alarm_rate": 0.375,
+              "false_alarms": 3,
+              "n": 8
+            },
+            "by_fault_type": {
+              "F1": {
+                "constraint_precision": 0.8445,
+                "constraint_recall": 0.6111,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0,
+                "mechanism_acc": 0,
+                "n": 6
+              },
+              "F2": {
+                "constraint_precision": 0.55,
+                "constraint_recall": 0.8056,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0.1667,
+                "loss_step_within_3_acc": 0.1667,
+                "mechanism_acc": 0.1667,
+                "n": 6
+              },
+              "F3": {
+                "constraint_precision": 0.5083,
+                "constraint_recall": 0.5833,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0,
+                "mechanism_acc": 0,
+                "n": 6
+              },
+              "F4": {
+                "constraint_precision": 0.6417,
+                "constraint_recall": 0.8333,
+                "decisive_exact_acc": 0.1667,
+                "decisive_within_3_acc": 0.1667,
+                "loss_step_exact_acc": 0.1667,
+                "loss_step_within_3_acc": 0.1667,
+                "mechanism_acc": 0.1667,
+                "n": 6
+              },
+              "F5": {
+                "constraint_precision": 0.3405,
+                "constraint_recall": 0.8611,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0.1667,
+                "mechanism_acc": 0.1667,
+                "n": 6
+              }
+            },
+            "by_distance": {
+              "long": {
+                "constraint_precision": 0.4476,
+                "constraint_recall": 0.7333,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0.1,
+                "loss_step_within_3_acc": 0.1,
+                "mechanism_acc": 0.1,
+                "n": 10
+              },
+              "medium": {
+                "constraint_precision": 0.605,
+                "constraint_recall": 0.7333,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0,
+                "mechanism_acc": 0,
+                "n": 10
+              },
+              "short": {
+                "constraint_precision": 0.6783,
+                "constraint_recall": 0.75,
+                "decisive_exact_acc": 0.1,
+                "decisive_within_3_acc": 0.1,
+                "loss_step_exact_acc": 0.1,
+                "loss_step_within_3_acc": 0.2,
+                "mechanism_acc": 0.2,
+                "n": 10
+              }
+            },
+            "f5_keyed_control": {
+              "constraint_precision": 0.3405,
+              "constraint_recall": 0.8611,
+              "decisive_exact_acc": 0,
+              "decisive_within_3_acc": 0,
+              "loss_step_exact_acc": 0,
+              "loss_step_within_3_acc": 0.1667,
+              "mechanism_acc": 0.1667,
+              "n": 6
+            },
+            "estimated_input_list_cost_usd": 0.2575
+          }
+        },
+        "C": {
+          "real_TRAIL": {
+            "total_jobs": 28,
+            "valid_jobs": 28,
+            "failed_jobs": 0,
+            "schema_valid_rate": 1,
+            "overall": {
+              "n": 28,
+              "joint_accuracy": 0.023155,
+              "location_accuracy": 0.115179,
+              "weighted_f1": 0.406294
+            },
+            "over_1m": {
+              "n": 13,
+              "joint_accuracy": 0,
+              "location_accuracy": 0.060897,
+              "weighted_f1": 0.38778
+            },
+            "estimated_input_list_cost_usd": 2.7505,
+            "by_length_bucket": {
+              "100K-500K": {
+                "n": 4,
+                "joint_accuracy": 0.083333,
+                "location_accuracy": 0.229167,
+                "weighted_f1": 0.533333
+              },
+              "500K-922K": {
+                "n": 4,
+                "joint_accuracy": 0.078755,
+                "location_accuracy": 0.129167,
+                "weighted_f1": 0.412121
+              },
+              "922K-1M": {
+                "n": 4,
+                "joint_accuracy": 0,
+                "location_accuracy": 0,
+                "weighted_f1": 0.346154
+              },
+              "<100K": {
+                "n": 3,
+                "joint_accuracy": 0,
+                "location_accuracy": 0.333333,
+                "weighted_f1": 0.242424
+              },
+              ">1M": {
+                "n": 13,
+                "joint_accuracy": 0,
+                "location_accuracy": 0.060897,
+                "weighted_f1": 0.38778
+              }
+            },
+            "by_split": {
+              "GAIA": {
+                "n": 18,
+                "joint_accuracy": 0.03602,
+                "location_accuracy": 0.153704,
+                "weighted_f1": 0.447735
+              },
+              "SWE_Bench": {
+                "n": 10,
+                "joint_accuracy": 0,
+                "location_accuracy": 0.045833,
+                "weighted_f1": 0.325689
+              }
+            }
+          },
+          "planted": {
+            "total_jobs": 38,
+            "valid_jobs": 36,
+            "schema_valid_rate": 0.9474,
+            "known_fault_f1_to_f4": {
+              "constraint_precision": 0.1392,
+              "constraint_recall": 0.2917,
+              "decisive_exact_acc": 0,
+              "decisive_within_3_acc": 0,
+              "loss_step_exact_acc": 0,
+              "loss_step_within_3_acc": 0,
+              "mechanism_acc": 0,
+              "n": 24,
+              "within_3_hits": 0,
+              "exact_hits": 0
+            },
+            "clean_controls": {
+              "false_alarm_rate": 1,
+              "false_alarms": 8,
+              "n": 8
+            },
+            "by_fault_type": {
+              "F1": {
+                "constraint_precision": 0.2966,
+                "constraint_recall": 0.5556,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0,
+                "mechanism_acc": 0,
+                "n": 6
+              },
+              "F2": {
+                "constraint_precision": 0.1792,
+                "constraint_recall": 0.3611,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0,
+                "mechanism_acc": 0,
+                "n": 6
+              },
+              "F3": {
+                "constraint_precision": 0.0722,
+                "constraint_recall": 0.1667,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0,
+                "mechanism_acc": 0,
+                "n": 6
+              },
+              "F4": {
+                "constraint_precision": 0.0088,
+                "constraint_recall": 0.0833,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0,
+                "mechanism_acc": 0,
+                "n": 6
+              },
+              "F5": {
+                "constraint_precision": 0.1222,
+                "constraint_recall": 0.5278,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0,
+                "mechanism_acc": 0,
+                "n": 6
+              }
+            },
+            "by_distance": {
+              "long": {
+                "constraint_precision": 0.0333,
+                "constraint_recall": 0.05,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0,
+                "mechanism_acc": 0,
+                "n": 10
+              },
+              "medium": {
+                "constraint_precision": 0.2175,
+                "constraint_recall": 0.4333,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0,
+                "mechanism_acc": 0,
+                "n": 10
+              },
+              "short": {
+                "constraint_precision": 0.1565,
+                "constraint_recall": 0.5333,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0,
+                "mechanism_acc": 0,
+                "n": 10
+              }
+            },
+            "f5_keyed_control": {
+              "constraint_precision": 0.1222,
+              "constraint_recall": 0.5278,
+              "decisive_exact_acc": 0,
+              "decisive_within_3_acc": 0,
+              "loss_step_exact_acc": 0,
+              "loss_step_within_3_acc": 0,
+              "mechanism_acc": 0,
+              "n": 6
+            },
+            "estimated_input_list_cost_usd": 5.1222
+          }
+        },
+        "D": {
+          "real_TRAIL": {
+            "total_jobs": 1,
+            "valid_jobs": 1,
+            "failed_jobs": 0,
+            "schema_valid_rate": 1,
+            "overall": {
+              "n": 1,
+              "joint_accuracy": 0,
+              "location_accuracy": 0,
+              "weighted_f1": 0
+            },
+            "over_1m": {
+              "n": 1,
+              "joint_accuracy": 0,
+              "location_accuracy": 0,
+              "weighted_f1": 0
+            },
+            "estimated_input_list_cost_usd": 1.7698,
+            "by_length_bucket": {
+              "100K-500K": {
+                "n": 0,
+                "joint_accuracy": 0,
+                "location_accuracy": 0,
+                "weighted_f1": 0
+              },
+              "500K-922K": {
+                "n": 0,
+                "joint_accuracy": 0,
+                "location_accuracy": 0,
+                "weighted_f1": 0
+              },
+              "922K-1M": {
+                "n": 0,
+                "joint_accuracy": 0,
+                "location_accuracy": 0,
+                "weighted_f1": 0
+              },
+              "<100K": {
+                "n": 0,
+                "joint_accuracy": 0,
+                "location_accuracy": 0,
+                "weighted_f1": 0
+              },
+              ">1M": {
+                "n": 1,
+                "joint_accuracy": 0,
+                "location_accuracy": 0,
+                "weighted_f1": 0
+              }
+            },
+            "by_split": {
+              "GAIA": {
+                "n": 1,
+                "joint_accuracy": 0,
+                "location_accuracy": 0,
+                "weighted_f1": 0
+              }
+            }
+          }
+        },
+        "E": {
+          "real_TRAIL": {
+            "total_jobs": 146,
+            "valid_jobs": 145,
+            "failed_jobs": 0,
+            "schema_valid_rate": 0.9932,
+            "overall": {
+              "n": 145,
+              "joint_accuracy": 0.002989,
+              "location_accuracy": 0.047674,
+              "weighted_f1": 0.103333
+            },
+            "over_1m": {
+              "n": 13,
+              "joint_accuracy": 0,
+              "location_accuracy": 0.064685,
+              "weighted_f1": 0.185295
+            },
+            "estimated_input_list_cost_usd": 0,
+            "by_length_bucket": {
+              "100K-500K": {
+                "n": 44,
+                "joint_accuracy": 0.007576,
+                "location_accuracy": 0.081908,
+                "weighted_f1": 0.066119
+              },
+              "500K-922K": {
+                "n": 15,
+                "joint_accuracy": 0.006667,
+                "location_accuracy": 0.047487,
+                "weighted_f1": 0.1082
+              },
+              "922K-1M": {
+                "n": 6,
+                "joint_accuracy": 0,
+                "location_accuracy": 0.07037,
+                "weighted_f1": 0.16
+              },
+              "<100K": {
+                "n": 67,
+                "joint_accuracy": 0,
+                "location_accuracy": 0.0199,
+                "weighted_f1": 0.155876
+              },
+              ">1M": {
+                "n": 13,
+                "joint_accuracy": 0,
+                "location_accuracy": 0.064685,
+                "weighted_f1": 0.185295
+              }
+            },
+            "by_split": {
+              "GAIA": {
+                "n": 115,
+                "joint_accuracy": 0.001449,
+                "location_accuracy": 0.028116,
+                "weighted_f1": 0.111537
+              },
+              "SWE_Bench": {
+                "n": 30,
+                "joint_accuracy": 0.008889,
+                "location_accuracy": 0.122647,
+                "weighted_f1": 0.157212
+              }
+            }
+          },
+          "planted": {
+            "total_jobs": 38,
+            "valid_jobs": 38,
+            "schema_valid_rate": 1,
+            "known_fault_f1_to_f4": {
+              "constraint_precision": 1,
+              "constraint_recall": 0.6806,
+              "decisive_exact_acc": 0,
+              "decisive_within_3_acc": 0.1667,
+              "loss_step_exact_acc": 0,
+              "loss_step_within_3_acc": 0.1667,
+              "mechanism_acc": 0,
+              "n": 24,
+              "within_3_hits": 4,
+              "exact_hits": 0
+            },
+            "clean_controls": {
+              "false_alarm_rate": 1,
+              "false_alarms": 8,
+              "n": 8
+            },
+            "by_fault_type": {
+              "F1": {
+                "constraint_precision": 1,
+                "constraint_recall": 0.6111,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0,
+                "mechanism_acc": 0,
+                "n": 6
+              },
+              "F2": {
+                "constraint_precision": 1,
+                "constraint_recall": 0.75,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0,
+                "mechanism_acc": 0,
+                "n": 6
+              },
+              "F3": {
+                "constraint_precision": 1,
+                "constraint_recall": 0.5278,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0,
+                "mechanism_acc": 0,
+                "n": 6
+              },
+              "F4": {
+                "constraint_precision": 1,
+                "constraint_recall": 0.8333,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0.6667,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0.6667,
+                "mechanism_acc": 0,
+                "n": 6
+              },
+              "F5": {
+                "constraint_precision": 1,
+                "constraint_recall": 0.7778,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0,
+                "mechanism_acc": 0,
+                "n": 6
+              }
+            },
+            "by_distance": {
+              "long": {
+                "constraint_precision": 1,
+                "constraint_recall": 0.7,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0.2,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0.2,
+                "mechanism_acc": 0,
+                "n": 10
+              },
+              "medium": {
+                "constraint_precision": 1,
+                "constraint_recall": 0.7333,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0.1,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0.1,
+                "mechanism_acc": 0,
+                "n": 10
+              },
+              "short": {
+                "constraint_precision": 1,
+                "constraint_recall": 0.6667,
+                "decisive_exact_acc": 0,
+                "decisive_within_3_acc": 0.1,
+                "loss_step_exact_acc": 0,
+                "loss_step_within_3_acc": 0.1,
+                "mechanism_acc": 0,
+                "n": 10
+              }
+            },
+            "f5_keyed_control": {
+              "constraint_precision": 1,
+              "constraint_recall": 0.7778,
+              "decisive_exact_acc": 0,
+              "decisive_within_3_acc": 0,
+              "loss_step_exact_acc": 0,
+              "loss_step_within_3_acc": 0,
+              "mechanism_acc": 0,
+              "n": 6
+            },
+            "estimated_input_list_cost_usd": 0
+          }
+        }
+      },
+      "tier0_smoke": {
+        "gate_passed": true,
+        "span_count": 178,
+        "local_token_estimate": 2698824,
+        "provider_reported_input_tokens": 2207183,
+        "reported_model_calls": 1,
+        "elapsed_seconds": 93.452
+      }
+    }
+  },
+  "medium_raw_accounting": {
+    "first_finished_at_utc": "2026-12-18T07:29:34Z",
+    "last_finished_at_utc": "2026-12-18T11:24:54Z",
+    "raw_subq_receipt_rows": 1827,
+    "raw_subq_error_receipt_rows": 3,
+    "unreferenced_successful_raw_receipt_rows": 45,
+    "schema_valid_total": 428,
+    "schema_invalid_or_failed_total": 20
+  },
+  "verified_clean_followup": {
+    "source": [
+      {
+        "path": "runs/lossmap/followup/clean_controls/clean_followup_results.json",
+        "git_blob_sha": "0add1c796dcc8d262abac2717d40ef5bb76cef56"
+      },
+      {
+        "path": "runs/lossmap/followup/clean_controls/receipts.jsonl",
+        "git_blob_sha": "76ea935c5be2b05bab97e7cd0f37d68ef6892142"
+      }
+    ],
+    "dataset": {
+      "clean_runs": 10,
+      "faulty_runs": 6,
+      "total_runs": 16,
+      "decoy_violations_total": 0
+    },
+    "job_status": {
+      "completed": 16,
+      "failed": 0,
+      "retries": 0,
+      "total_jobs": 16
+    },
+    "flags": {
+      "false_alarm_rate": 0.4,
+      "false_alarms": 4,
+      "n": 10
+    },
+    "matched_faults": {
+      "constraint_precision": 0.7639,
+      "constraint_recall": 1,
+      "decisive_exact_acc": 0.8333,
+      "decisive_within_3_acc": 0.8333,
+      "loss_step_exact_acc": 0.8333,
+      "loss_step_within_3_acc": 0.8333,
+      "mechanism_acc": 0.8333,
+      "n": 6
+    },
+    "clean_rows": [
+      {
+        "case_alias": "C1",
+        "flagged": true,
+        "loss_point_count": 3,
+        "schema_valid": true
+      },
+      {
+        "case_alias": "C2",
+        "flagged": false,
+        "loss_point_count": 0,
+        "schema_valid": true
+      },
+      {
+        "case_alias": "C3",
+        "flagged": false,
+        "loss_point_count": 0,
+        "schema_valid": true
+      },
+      {
+        "case_alias": "C4",
+        "flagged": false,
+        "loss_point_count": 0,
+        "schema_valid": true
+      },
+      {
+        "case_alias": "C5",
+        "flagged": false,
+        "loss_point_count": 0,
+        "schema_valid": true
+      },
+      {
+        "case_alias": "C6",
+        "flagged": true,
+        "loss_point_count": 4,
+        "schema_valid": true
+      },
+      {
+        "case_alias": "C7",
+        "flagged": false,
+        "loss_point_count": 0,
+        "schema_valid": true
+      },
+      {
+        "case_alias": "C8",
+        "flagged": true,
+        "loss_point_count": 2,
+        "schema_valid": true
+      },
+      {
+        "case_alias": "C9",
+        "flagged": false,
+        "loss_point_count": 0,
+        "schema_valid": true
+      },
+      {
+        "case_alias": "C10",
+        "flagged": true,
+        "loss_point_count": 1,
+        "schema_valid": true
+      }
+    ]
+  },
+  "replay_pilot": {
+    "source": [
+      {
+        "path": "runs/lossmap/followup/tier3_replay/tier3_summary.json",
+        "git_blob_sha": "e995d27ce97b3879233170971bde313d4b8d4e2d"
+      },
+      {
+        "path": "runs/lossmap/followup/tier3_replay/receipts.jsonl",
+        "git_blob_sha": "180a585e162e928339c68a549bd1cc650b2a1021"
+      },
+      {
+        "path": "runs/lossmap/followup/FOLLOWUP_RESULTS.md",
+        "git_blob_sha": "e206396469c24b5a4840772087da4e8ce951f92c"
+      }
+    ],
+    "provider_receipt_rows": 156,
+    "models": [
+      "subq-savant-1.4"
+    ],
+    "first_request_started_utc": "2026-12-18T17:58:28.651Z",
+    "last_request_started_utc": "2026-12-18T18:16:19.900Z",
+    "counters": {
+      "total_tasks": 6,
+      "initial_failures": 5,
+      "initial_passes": 1,
+      "flips_lossmap": 1,
+      "flips_random": 0,
+      "flips_last_step": 0,
+      "false_positive_exports_after_replay_gate": 0
+    },
+    "compatibility_case_alias": "R3",
+    "compatibility_case_test_counts": {
+      "initial": {
+        "passed": 2,
+        "total": 3
+      },
+      "lossmap": {
+        "passed": 3,
+        "total": 3
+      }
+    },
+    "hidden_test_count_improved_reported": {
+      "lossmap": 4,
+      "random": 0,
+      "last_step": 0
+    },
+    "rows": [
+      {
+        "case_alias": "R1",
+        "recorded_steps": 24,
+        "recorded_compaction_step": 12,
+        "baseline_full_suite_pass": false,
+        "candidate_loss_step": 12,
+        "replays": {
+          "last_step": {
+            "restart_step": 23,
+            "hidden_test_passed": false,
+            "turns_taken": 4
+          },
+          "lossmap": {
+            "restart_step": 12,
+            "hidden_test_passed": false,
+            "turns_taken": 6
+          },
+          "random": {
+            "restart_step": 14,
+            "hidden_test_passed": false,
+            "turns_taken": 6
+          }
+        }
+      },
+      {
+        "case_alias": "R2",
+        "recorded_steps": 28,
+        "recorded_compaction_step": 14,
+        "baseline_full_suite_pass": false,
+        "candidate_loss_step": 14,
+        "replays": {
+          "last_step": {
+            "restart_step": 27,
+            "hidden_test_passed": false,
+            "turns_taken": 5
+          },
+          "lossmap": {
+            "restart_step": 14,
+            "hidden_test_passed": false,
+            "turns_taken": 5
+          },
+          "random": {
+            "restart_step": 1,
+            "hidden_test_passed": false,
+            "turns_taken": 5
+          }
+        }
+      },
+      {
+        "case_alias": "R3",
+        "recorded_steps": 28,
+        "recorded_compaction_step": 14,
+        "baseline_full_suite_pass": false,
+        "candidate_loss_step": 14,
+        "replays": {
+          "last_step": {
+            "restart_step": 27,
+            "hidden_test_passed": false,
+            "turns_taken": 6
+          },
+          "lossmap": {
+            "restart_step": 14,
+            "hidden_test_passed": true,
+            "turns_taken": 5
+          },
+          "random": {
+            "restart_step": 20,
+            "hidden_test_passed": false,
+            "turns_taken": 6
+          }
+        }
+      },
+      {
+        "case_alias": "R4",
+        "recorded_steps": 26,
+        "recorded_compaction_step": 14,
+        "baseline_full_suite_pass": false,
+        "candidate_loss_step": 14,
+        "replays": {
+          "last_step": {
+            "restart_step": 25,
+            "hidden_test_passed": false,
+            "turns_taken": 4
+          },
+          "lossmap": {
+            "restart_step": 14,
+            "hidden_test_passed": false,
+            "turns_taken": 5
+          },
+          "random": {
+            "restart_step": 9,
+            "hidden_test_passed": false,
+            "turns_taken": 5
+          }
+        }
+      },
+      {
+        "case_alias": "R5",
+        "recorded_steps": 26,
+        "recorded_compaction_step": 14,
+        "baseline_full_suite_pass": false,
+        "candidate_loss_step": 14,
+        "replays": {
+          "last_step": {
+            "restart_step": 25,
+            "hidden_test_passed": false,
+            "turns_taken": 4
+          },
+          "lossmap": {
+            "restart_step": 14,
+            "hidden_test_passed": false,
+            "turns_taken": 6
+          },
+          "random": {
+            "restart_step": 9,
+            "hidden_test_passed": false,
+            "turns_taken": 6
+          }
+        }
+      },
+      {
+        "case_alias": "R6",
+        "recorded_steps": 24,
+        "recorded_compaction_step": 14,
+        "baseline_full_suite_pass": true,
+        "candidate_loss_step": null,
+        "replays": {}
+      }
+    ]
+  }
+}
